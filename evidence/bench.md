@@ -26,3 +26,20 @@ El oráculo exhaustivo y el DDA comparten Geometry3D, de modo que validamos sele
 ## Repetición
 
 Desde la raíz ejecutar `python tools/verify.py` y luego tres veces `godot --headless --path lab/terrain -s bench.gd`. Para otra máquina guardar versión, CPU y GPU, modo de energía, renderer, resolución, fecha y commit. Separar tiempos de editor y exportación. Los números históricos no se usan como requisito de aprobación automática.
+
+## Comprobación adicional de sensibilidad
+
+Para controlar que la comparación no dependiera de la elección de una sola montaña, se repitió el muestreo sobre cinco semillas adicionales. Ejecutar por ejemplo `godot --headless --path lab/terrain -s rays.gd -- 1103`, sustituyendo el último entero. Sin argumento se mantiene la prueba inicial.
+
+| Semilla | Desacuerdos por paso fijo | Desacuerdos por DDA | Rayos |
+|---|---:|---:|---:|
+| 20261223 | 2 | 0 | 100 |
+| 1103 | 3 | 0 | 100 |
+| 9227 | 3 | 0 | 100 |
+| 2048 | 0 | 0 | 100 |
+| 451 | 1 | 0 | 100 |
+| 16479 | 3 | 0 | 100 |
+
+El paso fijo también acertó todos los casos en una semilla. La elección del DDA se sostiene porque eliminó las discrepancias observadas en las demás sin cambiar el relieve. Los cuatro rayos verticales se repiten en todas las tandas. Hay 600 comparaciones, sin asumir 600 observaciones independientes. El verificador habitual conserva 100 para evitar duplicar la batería.
+
+Como control negativo del taller de GDScript, al cambiar el intervalo a 1 en una copia temporal se observaron exactamente tres fallos de conteo (30, 60 y 144). Al restaurar 0,5 volvieron a pasar los 50 controles del modelo.
