@@ -21,7 +21,12 @@ func same(a: Variant, b: Variant) -> bool:
 func _initialize() -> void:
 	var field := Field.new()
 	var rng := RandomNumberGenerator.new()
-	rng.seed = 20261223
+	var args := OS.get_cmdline_user_args()
+	if args.size() > 1 or (args.size() == 1 and not args[0].is_valid_int()):
+		printerr("Se espera una semilla entera después de --")
+		quit(2)
+		return
+	rng.seed = args[0].to_int() if args.size() else 20261223
 	var failures := 0
 	var reference_misses := 0
 	for i in 240:
