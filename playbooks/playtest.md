@@ -12,6 +12,8 @@
 
 ## Aislar la causa
 
+Ya se puede ejecutar [la comparación de tono fijo y dinámico](feel.md). El siguiente ejemplo de respuesta por material es un experimento distinto para una versión posterior.
+
 Primero comparar la misma trayectoria en dos variantes, una con sonido ligado al material y otra con un sonido uniforme de intensidad comparable. Mantener potencia, relieve, sensibilidad, partículas y duración constantes. Alternar el orden AB/BA, volver al mismo estado inicial y anotar aprendizaje y preferencia por separado. Si cambia la exactitud, mirar cuántas veces se sale de la zona. Si aumenta la satisfacción pero también el cansancio, probar una intensidad intermedia. Repetir el método para polvo o brillo en otra tanda, cambiando una variable.
 
 En un RPG de acción con 3.018 participantes y cuatro intensidades, los extremos de respuesta fueron peores en varios indicadores que niveles intermedios. En otro trabajo de Juul y Begy, más efectos tampoco garantizaban mejor desempeño. Género, estética, tarea y duración difieren. La evidencia motiva un contraste local, sin trasladar el tamaño del efecto a este juego. Fuentes [feel, qual:2](../evidence/sources.md).

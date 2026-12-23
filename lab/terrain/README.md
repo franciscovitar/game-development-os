@@ -1,6 +1,6 @@
 # Laboratorio de relieve · Godot 4.8
 
-Importá este directorio en el gestor de proyectos de Godot estándar, elegí la escena principal y pulsá F5. No hay addons ni descargas de recursos. Al abrir desde terminal, ejecutá `godot --path lab/terrain` desde la raíz del repositorio.
+Importá este directorio en el gestor de proyectos de Godot estándar, elegí la escena principal y pulsá F5. No hay addons ni descargas de recursos. Para abrir por terminal, primero ejecutá `godot --headless --path lab/terrain --import` para generar las traducciones. Después usá `godot --path lab/terrain` desde la raíz del repositorio.
 
 | Acción | Efecto |
 |---|---|
@@ -12,7 +12,11 @@ Importá este directorio en el gestor de proyectos de Godot estándar, elegí la
 
 Los tonos representan altura y orientación local. La cifra del HUD es volumen geométrico acumulado en unidades cúbicas. Podés bajar un sector sin bajar la cumbre si queda otra punta. La escena es temporal. [Snapshot](snapshot.gd) se ejercita por separado y no guarda la sesión del jugador.
 
-### Reproducir sin pantalla desde la raíz
+### Ensayos disponibles
+
+Ejecutá `python tools/verify.py` para correr la batería completa con el paquete temporal, [comparar sonido](../../playbooks/feel.md) para la prueba auditiva o [medir la escena](../../playbooks/device.md) en una PC. Para comprobar la importación desde Blender, ejecutá `python tools/art_check.py`.
+
+### Selección de pruebas sin pantalla desde la raíz
 
 ```sh
 godot --headless --path lab/terrain --import

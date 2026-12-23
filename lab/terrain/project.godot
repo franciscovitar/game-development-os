@@ -13,3 +13,6 @@ window/size/viewport_height=720
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.055, 0.105, 0.18, 1)
+
+[internationalization]
+locale/fallback="es"

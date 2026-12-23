@@ -4,15 +4,18 @@
 
 ¿Podemos hacer que lijar una montaña en 3D sea tan satisfactorio que alguien quiera seguir sin prometerle una mejora? Antes de construir seis capas, probemos eso.
 
-[Empezar por rol](START_HERE.md) · [Abrir laboratorio](lab/terrain/README.md) · [Ver próximos experimentos](projects/flat-everest/plan.md) · [Consultar evidencia](evidence/audit.md)
+[Empezar por rol](START_HERE.md) · [Abrir laboratorio](lab/terrain/README.md) · [Ver próximos experimentos](projects/flat-everest/plan.md) · [Consultar evidencia](evidence/review-2.md)
 
-### Estado de la primera entrega
+### Segunda revisión
+
+[Conclusiones y límites](evidence/review-2.md) · [Cambios medidos](evidence/input-performance.md) · [Probar audio](playbooks/feel.md) · [Medir en tu PC](playbooks/device.md) · [Blender y exportación](playbooks/delivery.md)
 
 El laboratorio dibuja un relieve procedural, permite girar, acercar, lijar y medir volumen. Hay pruebas reproducibles del modelo, de la proyección del cursor, de la integración y de la recuperación de alturas. **G0 sigue abierto**. Faltan evaluación visual, hardware objetivo, integración artística y exportación. El juego comercial, sus originales y las cuentas de distribución quedan separados.
 
 ```sh
 git clone https://github.com/franciscovitar/game-development-os.git
 cd game-development-os
+godot --headless --path lab/terrain --import
 godot --editor --path lab/terrain
 ```
 

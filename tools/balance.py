@@ -13,20 +13,34 @@ class Result:
 
 
 def run(rate=1.0, rhythm=1.0, flat=1.0, growth=1.8, helper=0.0,
-        volume=2000.0, buy=True, budget=7200):
+        volume=2000.0, buy=True, budget=7200, schedule=None, policy="stack", start=0):
     """Una decisión por segundo. Cadencia altera extracción, planicie altera polvo."""
     params = rate, rhythm, flat, growth, helper, volume
     if not all(isfinite(x) for x in params) or min(rate, volume) <= 0 or helper < 0:
         raise ValueError("unidades o tasa inválidas")
     if growth < 1 or not (1 <= rhythm <= 3 and 1 <= flat <= 5):
         raise ValueError("multiplicadores fuera de rango")
+    if policy not in {"stack", "stronger", "cap5", "add"}:
+        raise ValueError("política inválida")
+    if schedule is None:
+        schedule = [(rhythm, flat)]
+    if not schedule or any(not (1 <= r <= 3 and 1 <= f <= 5) for r, f in schedule):
+        raise ValueError("secuencia inválida")
     left, wallet, level, first = volume, 0.0, 0, None
     for t in range(1, budget + 1):
-        work = min(left, rate * rhythm * 1.25 ** level)
+        r, f = schedule[(start + t - 1) % len(schedule)]
+        # Se conserva extracción física. Limitar sólo el ingreso evita alterar el gesto.
+        if policy == "add":
+            f = (r + f - 1) / r
+        elif policy == "stronger":
+            f = max(r, f) / r
+        elif policy == "cap5":
+            f = min(r * f, 5.0) / r
+        work = min(left, rate * r * 1.25 ** level)
         left -= work
         auto = min(left, helper if level >= 2 else 0.0)
         left -= auto
-        wallet += work * flat + auto
+        wallet += work * f + auto
         if left <= 0:
             return Result(t, first, level, wallet, volume - left)
         price = ceil(60 * growth ** level)

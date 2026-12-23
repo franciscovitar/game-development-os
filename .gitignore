@@ -8,3 +8,6 @@ __pycache__/
 export_credentials.cfg
 .local/
 build/
+
+# Binarios locales derivados de localization.csv
+*.translation

@@ -15,12 +15,14 @@ func _initialize() -> void:
 
 
 func run() -> void:
+	root.size = Vector2i(1100, 720)
 	var lab = Scene.instantiate()
 	root.add_child(lab)
 	await process_frame
 	check(lab.blocks.size() == 16, "block count")
 	var mouse := InputEventMouseMotion.new()
 	mouse.button_mask = MOUSE_BUTTON_MASK_LEFT
+	mouse.relative = Vector2(4, 0)
 	var start: Vector2 = lab.camera.unproject_position(Vector3(64, 42, 64))
 	var sum_before: float = lab.total
 	var previous = lab.blocks[Vector2i(2, 2)].mesh
@@ -40,6 +42,6 @@ func run() -> void:
 	toggle.keycode = KEY_F
 	toggle.pressed = true
 	lab._unhandled_input(toggle)
-	check(lab.free_mode and lab.hud.text.contains("Libre"), "free mode")
+	check(lab.free_mode and lab.hud.text.contains(tr("MODE_FREE")), "free mode")
 	print("integration=6 failures=", failures)
 	quit(1 if failures else 0)

@@ -4,7 +4,9 @@
 
 En una copia limpia, desde la raíz, ejecutar `python tools/verify.py` o `python3 tools/verify.py`. Si no está en PATH, indicar el ejecutable con `GODOT`. En PowerShell, por ejemplo, `$env:GODOT = 'C:\Godot\Godot_console.exe'`, ajustando al nombre local. Usar Godot estándar 4.8 estable y Python 3.10 o posterior. Conservar la salida y el SHA. La primera importación genera .godot local.
 
-El verificador controla destinos Markdown locales, simula balance, importa, arranca tres cuadros, ejecuta seis scripts y exige marcadores de éxito además del código de salida. Para una nueva prueba actualizar conteos intencionalmente. No mide calidad visual ni audita enlaces externos. Si se incorpora CI, usar un runner desechable sin secretos, permisos de lectura, versiones verificadas y acciones externas fijadas a SHA completo. Ejecutar el mismo comando. Revisar el código de contribuciones externas antes de ejecutarlo en equipos privados. Exportar y desplegar por separado, con credenciales fuera de Git.
+El verificador controla destinos Markdown locales, simula balance, importa, arranca tres cuadros, ejecuta diez baterías de Godot, pruebas de arranque y un PCK aislado y exige marcadores de éxito además del código de salida. Para una nueva prueba actualizar conteos intencionalmente. No mide calidad visual ni audita enlaces externos. Si se incorpora CI, usar un runner desechable sin secretos, permisos de lectura, versiones verificadas y acciones externas fijadas a SHA completo. Ejecutar el mismo comando. Revisar el código de contribuciones externas antes de ejecutarlo en equipos privados. Exportar y desplegar por separado, con credenciales fuera de Git.
+
+Usar el [ensayo de cuadro](device.md) para rendimiento, [el de contenido](delivery.md) para GLB, idiomas y paquete, y [la comparación de audio](feel.md) para sensación.
 
 ## Matriz manual
 

@@ -2,9 +2,19 @@
 
 ## Prueba mínima disponible
 
-[Snapshot](../lab/terrain/snapshot.gd) escribe en dos ranuras locales alternadas. Cada una contiene marca, versión, generación y cantidad, seguidas por las alturas. Primero se valida el tamaño de archivo, luego el rango de los valores y la longitud. La siguiente escritura usa la ranura inactiva, se cierra y se relee. Si una versión es desconocida se bloquea la escritura. El [test](../lab/terrain/storage_test.gd) usa una carpeta temporal propia bajo user:// y simula truncado, NaN y versión futura.
+[Snapshot](../lab/terrain/snapshot.gd) alterna dos archivos locales de alturas con un solo escritor. La v2 contiene 16 bytes de cabecera (marca, versión, generación y cantidad), 66.564 de alturas y 32 de resumen SHA-256 de cabecera y datos. La lectura admite una ranura v1 válida sin resumen. La siguiente escritura crea v2 en la otra ranura, la cierra y vuelve a comprobar su contenido. Nunca se modifica el original durante esa migración.
 
-**Límites**. Un cambio de bits que siga siendo una altura válida puede pasar. No hay detección de todo tipo de corrupción, garantía de durabilidad ante corte eléctrico, coordinación de escritores, migración ni Cloud. Si ambos slots son inválidos el ejemplo devuelve vacío. En el producto hay que distinguir partida inexistente de partida ilegible y preservar los archivos para recuperación. No conectar automáticamente el ejemplo a datos de usuarios.
+[La batería](../lab/terrain/storage_test.gd) reproduce fallos en una carpeta temporal. La primera ampliación detectó siete fallos de aserciones en cadena, no siete defectos independientes. Hoy cubre 26 comprobaciones, incluidos alteración finita, generación modificada, migración, versión futura, truncado y conflicto.
+
+| Situación | Conducta |
+|---|---|
+| No existen archivos | Estado inicial vacío |
+| Sólo una copia pasa validaciones y la otra tiene daño reconocible | Recuperar la sana y escribir después sobre la dañada |
+| Sólo hay archivos dañados | Bloquear escritura y conservar para diagnóstico |
+| Número de generación idéntico con alturas distintas | Bloquear. Evitar elegir por orden del nombre |
+| Formato desconocido o archivo existente que no abre | Bloquear incluso si existe otra copia legible |
+
+El resumen ayuda ante alteraciones accidentales, sin garantizar autenticidad ni resolver conflictos remotos. No detecta corrupción antigua que aún parezca válida en v1. Aumenta el costo de cálculo y lectura. Se necesita probar cortes de energía, disco lleno y migración con perfiles antes de usar esto en producción. Si el juego guarda más datos, [ensayar las reglas completas](../playbooks/qa.md) antes de reutilizar el formato. Fuentes [S1–S5](../evidence/references-2.md).
 
 ## Formato candidato del producto
 

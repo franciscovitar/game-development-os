@@ -10,15 +10,15 @@ Se mantienen los números del plan del equipo. Las evaluaciones de esta tabla se
 |---|---|---|---|
 | FE-001 | I3 | Clonar, importar y ejecutar versión fijada. Revisar necesidad de LFS | Laboratorio listo. Falta proyecto de producción |
 | FE-002 | I3 | [API, señales](../../knowledge/architecture.md), normas y decisiones revisadas por equipo | Propuesta disponible |
-| FE-003 | I3 | [Comparar dos métodos](../../evidence/bench.md) de apuntado y medir malla | CPU parcial, render pendiente |
+| FE-003 | I3 | [Comparar dos métodos](../../evidence/bench.md) de apuntado y medir malla | [Gesto y CPU comprobados](../../evidence/input-performance.md), render pendiente |
 | FE-004 | I1 | [Paleta 16×16 y material](../../knowledge/presentation.md) legible | Criterios. Falta arte final |
 | FE-005 | I1 | HUD de altura, polvo, calor y planicie sin tapar cursor | Esquema. Laboratorio muestra volumen |
-| FE-006 | I1 | Importar lima GLB y confirmar contacto al girar | [Ida y vuelta de prueba](../../lab/terrain/glb_test.gd) lista. Falta GLB de producción |
+| FE-006 | I1 | Importar lima GLB y confirmar contacto al girar | [Blender y reimportación](../../playbooks/delivery.md) probados. Falta GLB de producción |
 | FE-007 | I2 | [Reglas](../../knowledge/progression.md) de gesto, moneda y planicie | Candidatas por comparar |
 | FE-008 | I2 | Dos sentidos y ritmos contra un terreno falso y luego el real | Trazo base probado. Falta ritmo jugable |
-| FE-009 | I2 | [Probar sensibilidad](../../tools/balance.py) y comparar con sesiones | Modelo hipotético |
+| FE-009 | I2 | [Probar sensibilidad](../../tools/balance.py) y comparar con sesiones | [Cuatro políticas y 240 escenarios](../../knowledge/progression.md). Faltan sesiones |
 | FE-010 | I4 | [Matriz de riesgos](../../playbooks/qa.md) y [bug](../../templates/bug.md) | Preparados |
-| FE-011 | I4 | [Prueba local](../../tools/verify.py) en copia limpia y luego en CI | Verificación local. CI alojada pendiente |
+| FE-011 | I4 | [Prueba local](../../tools/verify.py) en copia limpia y luego en CI | Copia limpia y PCK verificados. CI alojada pendiente |
 | FE-012 | I4 | Comparar capturas, bordes, tiempos, input y GLB en otra PC | Pendiente |
 | FE-013 | I3 + equipo | Revisar evidencia de G0 con exportación jugable | Abierto |
 

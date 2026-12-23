@@ -1,4 +1,6 @@
-# Auditoría de cobertura · 23/12/2026
+# Auditoría inicial · 23/12/2026
+
+Estado histórico. Consultar [segunda auditoría](review-2.md) para el alcance vigente.
 
 Alcance de esta revisión. Convertir un diseño 3D y un plan de cuatro roles en decisiones aplicables, reducir riesgos del primer prototipo y dejar un método reproducible. La referencia de producto es el diseño técnico v1.1 y el plan de desarrollo v1.0. Esta síntesis se puede usar independientemente. No contiene los originales.
 
