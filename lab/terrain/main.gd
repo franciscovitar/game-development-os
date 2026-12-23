@@ -2,6 +2,9 @@ extends Node3D
 
 const Field := preload("res://field.gd")
 const Brush := preload("res://brush.gd")
+# Escala de entrada. A 720 px de alto, INTERVAL=0.5 equivale a 2 px.
+const INPUT_HEIGHT := 180.0
+
 var field := Field.new()
 var brush := Brush.new()
 var blocks := {}
@@ -16,6 +19,7 @@ var free_mode := false
 
 
 func _ready() -> void:
+	get_viewport().size_changed.connect(brush.cancel)
 	material.vertex_color_use_as_albedo = true
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	add_child(camera)
@@ -97,12 +101,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not free_mode and not (event.button_mask & MOUSE_BUTTON_MASK_LEFT):
 			brush.cancel()
 			return
-		var point = field.pick(camera.project_ray_origin(event.position), camera.project_ray_normal(event.position))
-		if point == null:
+		if event.relative.is_zero_approx():
+			return
+		var rect := get_viewport().get_visible_rect()
+		if not rect.has_point(event.position) or rect.size.y <= 0:
 			brush.cancel()
 			return
-		for p in brush.stroke(Vector2(point.x, point.z)):
-			var result := field.sand(p, 4.0, 0.12)
+		# Presupuestar muestras con el gesto antes de consultar el terreno cambiante.
+		var scale_factor := INPUT_HEIGHT / rect.size.y
+		for sample in brush.stroke(event.position * scale_factor):
+			var pixel := sample / scale_factor
+			var point = field.pick(camera.project_ray_origin(pixel), camera.project_ray_normal(pixel))
+			if point == null:
+				continue
+			var result := field.sand(Vector2(point.x, point.z), 4.0, 0.12)
 			total += result.removed
 			pending.merge(result.dirty)
 

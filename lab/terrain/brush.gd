@@ -1,5 +1,5 @@
 extends RefCounted
-## Muestreo de un trazo proyectado, separado del valor económico.
+## Muestreo de un trazo 2D, separado del valor económico.
 const INTERVAL := 0.5
 var last := Vector2.ZERO
 var active := false
