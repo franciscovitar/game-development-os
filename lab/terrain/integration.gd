@@ -42,6 +42,6 @@ func run() -> void:
 	toggle.keycode = KEY_F
 	toggle.pressed = true
 	lab._unhandled_input(toggle)
-	check(lab.free_mode and lab.hud.text.contains("Libre"), "free mode")
+	check(lab.free_mode and lab.hud.text.contains(tr("MODE_FREE")), "free mode")
 	print("integration=6 failures=", failures)
 	quit(1 if failures else 0)

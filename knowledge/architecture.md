@@ -19,8 +19,8 @@ flowchart LR
 
 | Productor → receptor | Entrada y salida | Invariante verificable |
 |---|---|---|
-| Cámara → campo | Origen y dirección locales → punto local o null | Primer triángulo tocado. Un fallo cancela el trazo |
-| Brocha → campo | Muestras en XZ, radio y profundidad positivos en unidades locales | Mismo segmento sin saltos, mismo número de muestras entre eventos |
+| Cámara → campo | Origen y dirección locales → punto local o null | Primer triángulo tocado. Una muestra sin contacto no modifica el campo |
+| Brocha → cámara → campo | Muestrear en pantalla normalizada y convertir cada acierto a XZ. Radio y profundidad positivos en unidades locales | Sin desplazamiento no hay desgaste. No unir con una línea dos superficies separadas en profundidad |
 | Campo → sesión | [sand](../lab/terrain/field.gd) devuelve `removed` en u³ y `dirty` como conjunto de índices de bloque | Sin remoción no se cobra. La suma coincide con la diferencia de volumen |
 | Sesión → economía propuesta | id de acción, autor, volumen efectivo y modificadores capturados al empezar | Una liquidación por id. Un ayudante no hereda el ritmo de la mano |
 | Sesión → vista propuesta | `balance_changed(dust)`, `finding_revealed(id)`, lista de bloques | El consumidor puede faltar o reaparecer, consulta el estado inicial al entrar |

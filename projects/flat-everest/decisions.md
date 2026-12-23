@@ -13,3 +13,13 @@ Decisiones aplicadas al laboratorio. Llevarlas al producto exige comprobar sus s
 | D07 | Conocimiento y laboratorio públicos. Revisión separada de material comercial | Si se publica código propio bajo licencia abierta, acordar titularidad y alcance antes de añadir licencia. Un recurso descargable puede prohibir redistribuir el original |
 
 Evidencia técnica en [benchmark](../../evidence/bench.md), [comparativa](../../evidence/ecosystem.md) y [auditoría](../../evidence/audit.md).
+
+## Segunda revisión · decisiones del laboratorio
+
+| ID | Elección y motivo | Cuándo revisarla |
+|---|---|---|
+| D08 | Muestrear el gesto en pantalla antes de proyectar. [135 incumplimientos eliminados](../../evidence/input-performance.md) | Comparar curvas y zoom con personas. Recalibrar el caudal |
+| D09 | Reutilizar iluminación y color de cada cara, manteniendo el array exacto | Revisar P99 con GPU. No reescribir en C++ por el dato de CPU |
+| D10 | Extender D05 con integridad de formato v2, bloqueo de conflicto y lectura v1 | Antes de integrar inventario y guardado completo, probar recuperación en cada plataforma |
+| D11 | Ensayar suma de extras frente a multiplicación, sin fijar una tarifa de producción | Si se desea premiar sincronía o cambian las trazas, revisar la política |
+| D12 | Mantener audio experimental, Blender y pruebas de hardware como rutas independientes | Incorporar al producto sólo después de escucha, aprobación del recurso y medición |

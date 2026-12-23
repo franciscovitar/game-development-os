@@ -1,0 +1,8 @@
+keys,es,en,zh_Hans
+TERRAIN_HEADER,RELIEVE,TERRAIN,地形
+REMOVED,Volumen removido %.2f u³,Volume removed %.2f u³,已移除体积 %.2f u³
+MODE_FREE,Libre,Free mode,自由模式
+MODE_HOLD,Mantener clic,Hold button,按住左键
+HINT_HOLD,Arrastrá para lijar,Drag to sand,拖动打磨
+HINT_FREE,Mové el mouse para lijar,Move mouse to sand,移动鼠标打磨
+ACTIONS,F modo · Q/E giro · R reinicio · Rueda zoom,F mode · Q/E rotate · R reset · Wheel zoom,F 模式 · Q/E 旋转 · R 重置 · 滚轮缩放

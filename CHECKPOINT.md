@@ -1,15 +1,18 @@
-# Estado del proyecto · 23/12/2026
+# Estado vigente · segunda investigación · 23/12/2026
 
-**G0 abierto.** Primera entrega pública de documentación y laboratorio. El historial Git identifica la versión exacta. Leer [inicio](START_HERE.md), [tareas FE-001 a FE-013](projects/flat-everest/plan.md) y [decisiones](projects/flat-everest/decisions.md).
+**Listo para trabajar en el prototipo. G0 permanece abierto.** [Informe y auditoría](evidence/review-2.md) · [referencias nuevas](evidence/references-2.md) · [plan FE-001 a FE-013](projects/flat-everest/plan.md). La versión exacta se obtiene con `git rev-parse HEAD`.
 
-## Repetir
+## Reproducir la entrega
 
-Desde la raíz ejecutar `python tools/verify.py` con Godot 4.8 estándar y Python 3.10+. La batería comprende 50 comprobaciones de geometría y muestreo, 100 comparaciones de rayos, 6 de integración sintética, 12 de persistencia, 24 de ritmo y dispersión y 11 de GLB. El simulador de Python agrega 10 aserciones y 8 escenarios. [Datos de referencia](evidence/bench.md).
+Desde la raíz con Python 3.10+ y Godot estándar 4.8 estable, ejecutar `python tools/verify.py`. Linux sin ventana, Godot 4.8.stable.official.6b1d9928d. Pasaron 690 verificaciones de Godot en diez baterías (50 modelo, 6 integración, 100 rayos, 26 guardado, 24 ritmo, 18 idiomas, 11 GLB, 18 audio, 405 entrada y 32 colores). Hay 10 aserciones Python del modelo base y 293 de sensibilidad. Son comprobaciones del software, varias sobre una misma trayectoria. No son observaciones independientes de jugadores.
 
-## Próximo bloque
+Por separado se comprueban los arranques de sonido y del ensayo de cuadro, rechazo del modo gráfico sin pantalla y apertura de PCK desde carpeta aislada. Las pruebas de integración e idiomas repetidas en el paquete no se vuelven a sumar. Con Blender 4.3.2, `python tools/art_check.py` reprodujo tres etapas, incluido rechazo intencional del eje equivocado. Ver [producción](playbooks/delivery.md).
 
-1. I3 e I4 deben acordar una PC de referencia, importar, girar, alternar F, probar bordes y medir tiempos completos de cuadro. Registrar renderer, hardware y SHA.
-2. I1 debe probar la lima desde Blender contra la referencia geométrica. I2 puede comparar sonido en paralelo. Conservar la variante sin efectos como control.
-3. Completar FE-012 y revisar FE-013 con evidencia de render, GLB y export. Mantener pendiente G1 hasta tener sesiones externas.
+## Decisiones para retomar
 
-El laboratorio carece de tienda y guardado integrado. No se validaron GPU, sensación, compatibilidad de tienda, demanda ni presupuesto comercial. [Auditoría y responsables](evidence/audit.md).
+- I3 conserva muestreo en pantalla seguido de proyección por cada contacto y color por cara. [Evidencia](evidence/input-performance.md). Guardado v2 aislado con lectura de v1. No hay partida comercial integrada.
+- I2 debe recalibrar el ingreso tras corregir la potencia efectiva. [Comparar suma de extras y producto](knowledge/progression.md) con acciones de las mismas personas antes de fijar precios.
+- I1 e I4 verifican la herramienta final, idiomas y rendimiento en [una PC acordada](playbooks/device.md). Falta ejecutable Windows, prueba gráfica y de audio real, segunda máquina y CI alojada.
+- Después de G0, I2 e I4 realizan [sesiones sin tienda](playbooks/playtest.md) y una [comparación sonora](playbooks/feel.md) independiente. Si pasan, construir una sola compra reversible y guardarla con terreno e hitos.
+
+Sin participantes ni evidencia de demanda, 60 FPS, compatibilidad de Steam o diversión. Volver a investigar cuando aparezca una decisión que cambie la implementación, la experiencia o el costo.

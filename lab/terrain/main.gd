@@ -5,6 +5,13 @@ const Brush := preload("res://brush.gd")
 # Escala de entrada. A 720 px de alto, INTERVAL=0.5 equivale a 2 px.
 const INPUT_HEIGHT := 180.0
 
+# Registrar al iniciar la escena, después de que el editor haya importado el CSV.
+const TRANSLATIONS := [
+	preload("res://localization.es.translation"),
+	preload("res://localization.en.translation"),
+	preload("res://localization.zh_Hans.translation"),
+]
+
 var field := Field.new()
 var brush := Brush.new()
 var blocks := {}
@@ -19,6 +26,8 @@ var free_mode := false
 
 
 func _ready() -> void:
+	for translation in TRANSLATIONS:
+		TranslationServer.add_translation(translation)
 	get_viewport().size_changed.connect(brush.cancel)
 	material.vertex_color_use_as_albedo = true
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -40,10 +49,17 @@ func _ready() -> void:
 	_status()
 
 
+func _exit_tree() -> void:
+	for translation in TRANSLATIONS:
+		TranslationServer.remove_translation(translation)
+
+
 func _status() -> void:
-	hud.text = "RELIEVE     /     Volumen removido %.2f u³     /     %s\n" % [
-		total, "Libre" if free_mode else "Mantener clic"]
-	hud.text += "Arrastrá para lijar    ·    F modo    ·    Q/E giro    ·    R reinicio    ·    Rueda zoom"
+	var mode := tr("MODE_FREE") if free_mode else tr("MODE_HOLD")
+	var hint := tr("HINT_FREE") if free_mode else tr("HINT_HOLD")
+	hud.text = "%s   /   %s   /   %s\n%s    ·    %s" % [
+		tr("TERRAIN_HEADER"), tr("REMOVED") % total, mode, hint, tr("ACTIONS")]
+	hud.reset_size()
 
 
 static func face_colors(vertices: PackedVector3Array) -> PackedColorArray:
@@ -118,7 +134,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not rect.has_point(event.position) or rect.size.y <= 0:
 			brush.cancel()
 			return
-		# Presupuestar muestras con el gesto antes de consultar el terreno cambiante.
+		# Calcular las muestras del gesto antes de consultar el terreno cambiante.
 		var scale_factor := INPUT_HEIGHT / rect.size.y
 		for sample in brush.stroke(event.position * scale_factor):
 			var pixel := sample / scale_factor

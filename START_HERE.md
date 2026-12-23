@@ -11,11 +11,15 @@
 | I3 · arquitectura | Tomar una traza, verificar apuntado y medir actualización completa | [Modelo](knowledge/terrain.md), [contratos](knowledge/architecture.md), [benchmark](evidence/bench.md) |
 | I4 · QA y distribución | Reproducir en otra PC, anotar errores y preparar sesión ciega | [QA](playbooks/qa.md), [guion](playbooks/playtest.md). Sin datos personales en Git |
 
+### Pruebas por rol
+
+I1 puede [reimportar una herramienta](playbooks/delivery.md). I2 puede [comparar dos respuestas sonoras](playbooks/feel.md). I3 puede [reproducir la falla original del gesto](evidence/input-performance.md). I4 puede [capturar tiempos en una PC con ventana](playbooks/device.md). Los [resultados de la segunda revisión](evidence/review-2.md) explican qué sigue pendiente.
+
 ### Si venís de desarrollo web
 
 Un nodo vive en un árbol y recibe eventos del motor. Una escena es una composición instanciable de nodos. Un Resource puede ser un catálogo editable por diseño. Un objeto RefCounted puede vivir sin escena, ideal para reglas. Un frame tiene presupuesto de tiempo y puede ocurrir en mitad de una interacción. El guardado persiste entre ejecuciones y la presentación se reconstruye.
 
-Seguí una entrada en [main.gd](lab/terrain/main.gd), de `_unhandled_input` a `field.pick`, `brush.stroke`, `field.sand`, `pending` y `_process`. Poné un breakpoint en el cambio de altura y otro en `_refresh`. ¿Cuántas muestras producen una sola reconstrucción? Eso explica por qué separarlas.
+Seguí una entrada en [main.gd](lab/terrain/main.gd), de `_unhandled_input` a `brush.stroke`, `field.pick`, `field.sand`, `pending` y `_process`. Poné un breakpoint en el cambio de altura y otro en `_refresh`. ¿Cuántas muestras producen una sola reconstrucción? Eso explica por qué separarlas.
 
 ### Acuerdo mínimo
 

@@ -30,7 +30,7 @@ Un vértice interior puede tocar cuatro celdas. Para cada una añadir a un conju
 
 ## Entrada y costos
 
-El [muestreador](../lab/terrain/brush.gd) conserva distancia residual entre eventos y emite cada 0,5 unidades XZ. Un salto de más de 32 rompe el trazo. El primer punto no gasta. Es distancia proyectada, no distancia sobre la pendiente. Comparar ambas si las laderas se sienten lentas. El motor puede agrupar movimiento por cuadro. Resegmentar un segmento recto ayuda, pero no reconstruye curvas perdidas. Probar a varios FPS, DPI y zoom con trazas reales.
+El [muestreador](../lab/terrain/brush.gd) conserva la distancia residual en pantalla normalizada a 180 unidades de alto. Una muestra cada 0,5 equivale a 2 píxeles con altura 720. Saltos mayores a 32 unidades normalizadas reinician el trazo. El primer punto sólo fija el origen. El motor puede agrupar movimientos por cuadro y emitir eventos sin movimiento. Ignorar los de desplazamiento cero y proyectar cada muestra por separado antes de modificar el campo. El método previo medía después de proyectar y permitía que la propia deformación generase más desgaste. Ver [ensayo y costos](../evidence/input-performance.md).
 
 Registrar tiempos separados de apuntado, modificación, armado de buffers, envío a malla y frame. Agrupar cambios antes de dibujar. Si los ayudantes dominan, evaluar menos búsquedas por segundo y máximos por bloque. Si domina el envío, comparar regiones parciales con el costo de recalcular normales y límites. Postergar C++ hasta aislar el cuello y demostrar paridad con los tests.
 
