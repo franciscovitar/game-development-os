@@ -46,19 +46,30 @@ func _status() -> void:
 	hud.text += "Arrastrá para lijar    ·    F modo    ·    Q/E giro    ·    R reinicio    ·    Rueda zoom"
 
 
-func _refresh(key: Vector2i) -> void:
-	var vertices := field.triangles(key * Field.BLOCK)
+static func face_colors(vertices: PackedVector3Array) -> PackedColorArray:
+	var light_direction := Vector3(-1, 1, 0.4).normalized()
+	const LOW := Color("65c3b3")
+	const MID := Color("698eaf")
+	const HIGH := Color("eef9ff")
 	var colors := PackedColorArray()
 	colors.resize(vertices.size())
 	for i in range(0, vertices.size(), 3):
 		var a := vertices[i]
 		var normal := (vertices[i + 2] - a).cross(vertices[i + 1] - a).normalized()
-		var light := 0.6 + 0.4 * maxf(0, normal.dot(Vector3(-1, 1, 0.4).normalized()))
-		var tone := Color("65c3b3") if a.y < 8 else Color("698eaf")
+		var light := 0.6 + 0.4 * maxf(0, normal.dot(light_direction))
+		var tone := LOW if a.y < 8 else MID
 		if a.y > 24.0:
-			tone = Color("eef9ff")
-		for j in 3:
-			colors[i + j] = Color(tone.r * light, tone.g * light, tone.b * light)
+			tone = HIGH
+		var shade := Color(tone.r * light, tone.g * light, tone.b * light)
+		colors[i] = shade
+		colors[i + 1] = shade
+		colors[i + 2] = shade
+	return colors
+
+
+func _refresh(key: Vector2i) -> void:
+	var vertices := field.triangles(key * Field.BLOCK)
+	var colors := face_colors(vertices)
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = vertices
